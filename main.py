@@ -19,8 +19,10 @@ load_dotenv()
 # Security
 security = HTTPBearer()
 
-# API Key authentication
-API_KEY = os.environ.get("API_KEY", "your-secure-api-key-here")
+# API Key authentication - require API_KEY environment variable
+API_KEY = os.environ.get("API_KEY")
+if not API_KEY:
+    raise ValueError("API_KEY environment variable is required for service authentication")
 
 def verify_api_key(credentials: HTTPAuthorizationCredentials = Depends(security)):
     if credentials.credentials != API_KEY:
