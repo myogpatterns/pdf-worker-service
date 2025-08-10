@@ -51,3 +51,10 @@ coverage.xml
 # Misc
 *.bak
 *.swp
+
+# Temporary files and uploads
+uploads/
+temp/
+tmp/
+*.tmp
+*.temp
